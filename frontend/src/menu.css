@@ -1,0 +1,93 @@
+:root {font: 100%/1.5 system-ui,sans-serif;color:#243631;background:#f4f5ee;--accent:#225944;--paper:#fdfef8;--line:#b4c2b7;--step:clamp(5.8rem,11vw,10rem);--anchor:clamp(1rem,19vw,20rem)}
+* {box-sizing:border-box}
+body {margin:0}
+#app {min-height:100svh;display:flex;flex-direction:column}
+#app:has(.workspace) {height:100svh}
+header,footer {flex-shrink:0}
+button,input {font:inherit;border:1px solid var(--line);border-radius:.45rem;padding:.5rem .85rem;background:var(--paper);color:inherit}
+button {cursor:pointer}
+button:disabled {cursor:default;color:#637269}
+.primary {background:var(--accent);color:white}
+:focus-visible {outline:3px solid #a9640e;outline-offset:2px}
+header,footer {display:flex;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,4rem)}
+header {justify-content:space-between;border-bottom:1px solid var(--line)}
+header span:last-child {max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand {font-weight:650;letter-spacing:.04em}
+h1,h2 {font-family:Georgia,serif;font-weight:500;margin:0}
+h1 {font-size:clamp(1.5rem,3vw,2.5rem)}
+.workspace {position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:clip;--row:clamp(3.5rem,8svh,5.1rem);--upper:calc(2 * var(--row));--crossing:4.2rem;--gap:2.35rem;padding-top:calc(.4rem + var(--upper))}
+.workspace:focus-visible {outline-offset:-3px}
+.rail {position:relative;overflow:clip;--tile-width:calc(var(--step) - .4rem)}
+.categories {z-index:1;flex:none;height:var(--crossing);--tile-height:3.7rem;--x:var(--anchor);--y:0px}
+.rail .tile,.selection-frame {position:absolute;left:var(--x);top:var(--y);width:var(--tile-width);height:var(--tile-height)}
+.rail .tile {display:grid;place-content:center;text-align:center;line-height:1.15;padding:0 .25rem;transition:transform .16s ease-out}
+.categories .tile {transform:translateX(calc(var(--step) * var(--offset)))}
+.options .tile {padding-inline:.0625rem;transform:translateY(calc(var(--row) * var(--offset) - var(--skip,0px)))}
+.selection-frame {overflow:clip;pointer-events:none;color:white;background:var(--accent);border:1px solid var(--accent);border-radius:.45rem}
+.rail > .tile:focus-visible {outline-offset:-3px}
+.rail:has(> .tile[aria-current]:focus-visible) .selection-frame {outline:3px solid #ffe3a7;outline-offset:-3px}
+.selection-frame .tile {left:0;top:0;width:100%;height:100%}
+.context {position:relative;display:flex;flex:1;min-height:0;gap:1.2rem;margin:0 1rem 0 var(--anchor);align-items:stretch}
+.parent {position:absolute;right:calc(100% + .6rem);top:var(--gap);max-width:calc(var(--anchor) - 1.2rem);min-height:calc(var(--row) - .3rem);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The column starts above the Experience row. Earlier siblings skip the
+   crossing and its control gap; the selection frame always stays below both. */
+.options {width:var(--step);--lift:calc(var(--upper) + var(--crossing));margin-top:calc(-1 * var(--lift));height:calc(100% + var(--lift));flex:none;--tile-height:calc(var(--row) - .3rem);--x:0px;--y:calc(var(--lift) + var(--gap))}
+.options .above {--skip:calc(var(--crossing) + var(--gap))}
+.options.idle .surrounding .tile-label {opacity:0}
+.options .tile {animation:column-in .15s ease-out}
+@keyframes column-in {from {opacity:.55} to {opacity:1}}
+.workspace article {margin-top:var(--gap);overflow:auto;min-height:0;border-left:2px solid var(--line);padding:.3rem 1rem;max-width:32rem;min-width:0;overflow-wrap:anywhere}
+article p {margin:.5rem 0}
+form {display:grid;gap:.65rem}
+input {min-width:0;width:100%}
+footer {border-top:2px solid var(--line);flex-wrap:wrap}
+footer.active {border-color:var(--accent)}
+.persistent-overlay {flex-wrap:nowrap;gap:clamp(.35rem,1.4vw,1rem);overflow-x:auto}
+.persistent-overlay > button {white-space:nowrap}
+.overlay-status {display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:center;gap:.2rem .6rem}
+.shortcut {margin-left:auto;font-size:.85rem}
+.unlock {width:min(100% - 2rem,25rem);margin:auto;padding:2rem 0}
+.unlock h1 {margin-bottom:1.5rem}
+@media(max-width:650px){:root{--anchor:1rem;--step:6.1rem}.context{gap:.3rem}header,footer{gap:.5rem;padding:.7rem}.shortcut{display:none}footer button:last-child{margin-left:auto}footer button{padding:.4rem}}
+@media(max-width:650px){.context:has(.parent){padding-bottom:3rem}.parent{top:auto;bottom:0;left:0;right:auto;max-width:100%;min-height:2.5rem}}
+@media(max-height:640px){.workspace{--upper:var(--row)}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+
+article form + label {display:block;margin-top:1rem}
+article select {max-width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:.25rem}
+article label select {margin-left:.5rem}
+article input[type=checkbox] {width:auto}
+footer button:last-child {margin-left:auto}
+
+.entry-text {white-space:pre-wrap}
+article textarea {display:block;width:100%;font:inherit;color:inherit;resize:vertical}
+.rail .tile {overflow:hidden;overflow-wrap:anywhere}
+
+.experience-column {position:relative;container-type:size;display:flex;flex-direction:column;align-items:flex-start;width:var(--step);flex:none}
+.rail .tile {grid-template-columns:minmax(0,1fr);grid-template-rows:auto max-content;justify-items:center;align-content:center;gap:.16rem}
+.entry-icon {width:clamp(1.45rem,4svh,2rem);height:clamp(1.45rem,4svh,2rem)}
+.tile-label {display:-webkit-box;max-width:100%;overflow:hidden;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:clamp(.82rem,1.55vw,1rem)}
+.categories .tile-label {-webkit-line-clamp:1;font-weight:600}
+.options .tile-label {font-size:clamp(.78rem,1.32vw,.9rem);line-height:1.05}
+.options .entry-icon {width:1rem;height:1rem}
+@media(min-height:760px){.options .entry-icon {width:1.25rem;height:1.25rem}}
+.column-create {margin-top:.5rem}
+.column-create.compact {position:absolute;top:0;left:0;width:calc(var(--step) - .4rem);height:var(--gap);margin:0;display:grid;place-items:center;z-index:2}
+.compact > button {padding:0;width:2rem;height:2rem;line-height:1;font-size:1.4rem}
+.creation-actions {display:grid;gap:.4rem}
+.compact form,.creation-actions {position:absolute;left:100%;top:0;width:min(13rem,48vw);max-height:calc(100cqh - .4rem);overflow:auto;padding:.65rem;background:var(--paper);border:1px solid var(--line);border-radius:.45rem}
+.creation-actions button {text-align:left}
+.compact textarea {display:block;width:100%;font:inherit}
+.note-card {border:1px solid var(--line);border-radius:.45rem;padding:.6rem .8rem;margin:.55rem 0}
+.note-heading {padding:0;border:0;text-align:left;font-weight:650;background:transparent;overflow-wrap:anywhere}
+.note-preview {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+
+.skills-context {width:min(100%,32rem)}
+.workspace article :is(input,select,textarea,button,summary):focus-visible {scroll-margin:.4rem}
+.skill-contents {list-style:none;margin:.65rem 0;padding:0;border:1px solid var(--line);border-radius:.45rem;background:var(--paper)}
+.skill-contents li + li {border-top:1px solid var(--line)}
+.skill-contents button {display:grid;grid-template-columns:1.25rem minmax(0,1fr);align-items:start;gap:.55rem;width:100%;text-align:left;border:0;background:transparent}
+.skill-contents button:hover {background:#2259440d}
+.skill-contents svg {width:1.25rem;height:1.25rem;margin-top:.15rem;color:var(--accent)}
+.skill-preview {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;font-size:.9rem}
+.skill-url {font-size:.9rem}

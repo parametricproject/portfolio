@@ -1,0 +1,18 @@
+services:
+  portfolio:
+    image: ${PORTFOLIO_IMAGE:?set the verified local image reference}
+    pull_policy: ${PORTFOLIO_PULL_POLICY:-never}
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/tmp:rw,nosuid,nodev,noexec,size=128m"
+    environment:
+      PORTFOLIO_HTTP_ORIGIN: ${PORTFOLIO_HTTP_ORIGIN:-http://portfolio.local:8188}
+    ports:
+      - "${PORTFOLIO_LAN_IP:?set the LAN address}:${PORTFOLIO_HTTP_PORT:-8188}:8188"
+      - "${PORTFOLIO_LAN_IP}:${PORTFOLIO_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - "${PORTFOLIO_DATA:?use dedicated existing storage}:/data:Z"

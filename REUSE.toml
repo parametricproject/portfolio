@@ -1,0 +1,7 @@
+version = 1
+
+[[annotations]]
+path = ["cmd/**/*.go", "internal/**/*.go", "internal/storage/*.sql", "frontend/embed.go", "frontend/src/**", "frontend/test/**", "frontend/index.html", "frontend/vite.config.js", "frontend/tsconfig.json", "frontend/package.json", "Makefile", "packaging/**", "docs/contracts/fixtures/*.json", "internal/raster/testdata/*.webp"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Kenny R."
+SPDX-License-Identifier = "Apache-2.0"

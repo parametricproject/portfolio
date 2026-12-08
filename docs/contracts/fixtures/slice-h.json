@@ -1,0 +1,47 @@
+{
+  "search": {
+    "kind": "entity",
+    "domainId": "01900000-0000-7000-8000-000000000001",
+    "attributeName": "Rate",
+    "valueType": "decimal",
+    "value": "2.50",
+    "offset": 0,
+    "limit": 32
+  },
+  "entity": {
+    "action": "entity",
+    "domain": "01900000-0000-7000-8000-000000000001",
+    "key": "north_lab",
+    "name": "Laboratory",
+    "aliases": [
+      "North lab",
+      "Lab N"
+    ]
+  },
+  "relationship": {
+    "action": "create",
+    "sourceId": "01900000-0000-7000-8000-000000000002",
+    "targetId": "01900000-0000-7000-8000-000000000003",
+    "sourceRevision": 1,
+    "targetRevision": 1,
+    "name": "located in"
+  },
+  "copy": {
+    "id": "01900000-0000-7000-8000-000000000002",
+    "revision": 1,
+    "parentId": "",
+    "name": "Second copy.png"
+  },
+  "timer": {
+    "action": "start",
+    "revision": 1,
+    "seconds": 300
+  },
+  "association": {
+    "action": "create",
+    "context": "skills",
+    "ownerId": "01900000-0000-7000-8000-000000000003",
+    "targetId": "01900000-0000-7000-8000-000000000002",
+    "label": "Reference"
+  }
+}

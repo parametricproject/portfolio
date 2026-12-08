@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.go text
+*.sql text
+*.md text
+*.json text
+*.toml text
+*.yaml text
+*.yml text
+*.html text
+*.css text
+*.js text
+*.sh text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary

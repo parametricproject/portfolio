@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+[Unit]
+Description=Portfolio Primary Instance
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Container]
+# For updates change only Image= (or override it in portfolio-primary.container.d/90-image.conf).
+# Keep Pull=never. Explicitly pull or load and verify the selected image first.
+Image=REPLACE_WITH_LOCAL_IMAGE_ID
+Pull=never
+ContainerName=portfolio-primary
+Exec=host --data-home /data
+Environment=PORTFOLIO_HTTP_ORIGIN=http://portfolio.local:8188
+PublishPort=REPLACE_WITH_LAN_IP:8188:8188/tcp
+PublishPort=REPLACE_WITH_LAN_IP:8443:8443/tcp
+UserNS=keep-id:uid=65532,gid=65532
+User=65532:65532
+ReadOnly=true
+DropCapability=all
+NoNewPrivileges=true
+Volume=REPLACE_WITH_EXISTING_DATA_DIRECTORY:/data:Z
+Tmpfs=/tmp:rw,nosuid,nodev,noexec,size=128m
+PidsLimit=128
+Ulimit=nofile=1024:1024
+PodmanArgs=--cpus=2 --memory=1g
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

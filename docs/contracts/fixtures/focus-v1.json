@@ -1,0 +1,145 @@
+{
+  "scope": {
+    "projectId": "01900000-0000-7000-8000-000000000001",
+    "workspaceId": "01900000-0000-7000-8000-000000000002",
+    "environmentRevision": 3,
+    "workspaceRevision": 2
+  },
+  "empty": {
+    "workspaceId": "01900000-0000-7000-8000-000000000002",
+    "compositionRevision": 1,
+    "entries": []
+  },
+  "genesis": {
+    "requestId": "b0256e88-e4cd-4b93-b91d-d8331ab4aa00",
+    "name": "Draft",
+    "body": "",
+    "x": 200,
+    "y": 110,
+    "compositionRevision": 1
+  },
+  "receipt": {
+    "firstInProject": false,
+    "requestId": "b0256e88-e4cd-4b93-b91d-d8331ab4aa00",
+    "focusId": "01900000-0000-7000-8000-000000000003",
+    "elementId": "01900000-0000-7000-8000-000000000004"
+  },
+  "afterGenesis": {
+    "workspaceId": "01900000-0000-7000-8000-000000000002",
+    "compositionRevision": 2,
+    "entries": [
+      {
+        "id": "01900000-0000-7000-8000-000000000003",
+        "workspaceId": "01900000-0000-7000-8000-000000000002",
+        "name": "Draft",
+        "rect": {
+          "x": 200,
+          "y": 110,
+          "width": 480,
+          "height": 320
+        },
+        "revision": 1,
+        "elementCount": 1,
+        "createdAt": "2026-12-05T12:00:00Z",
+        "modifiedAt": "2026-12-05T12:00:00Z"
+      }
+    ]
+  },
+  "detail": {
+    "compositionRevision": 2,
+    "focus": {
+      "id": "01900000-0000-7000-8000-000000000003",
+      "workspaceId": "01900000-0000-7000-8000-000000000002",
+      "name": "Draft",
+      "rect": {
+        "x": 200,
+        "y": 110,
+        "width": 480,
+        "height": 320
+      },
+      "revision": 1,
+      "elementCount": 1,
+      "createdAt": "2026-12-05T12:00:00Z",
+      "modifiedAt": "2026-12-05T12:00:00Z"
+    },
+    "elements": [
+      {
+        "id": "01900000-0000-7000-8000-000000000004",
+        "focusId": "01900000-0000-7000-8000-000000000003",
+        "type": "wb08.text",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 320
+        },
+        "order": 0,
+        "body": "",
+        "contentRevision": 1
+      }
+    ]
+  },
+  "textChange": {
+    "focusId": "01900000-0000-7000-8000-000000000003",
+    "elementId": "01900000-0000-7000-8000-000000000004",
+    "contentRevision": 1,
+    "body": "Edited"
+  },
+  "afterText": {
+    "compositionRevision": 2,
+    "focus": {
+      "id": "01900000-0000-7000-8000-000000000003",
+      "workspaceId": "01900000-0000-7000-8000-000000000002",
+      "name": "Draft",
+      "rect": {
+        "x": 200,
+        "y": 110,
+        "width": 480,
+        "height": 320
+      },
+      "revision": 2,
+      "elementCount": 1,
+      "createdAt": "2026-12-05T12:00:00Z",
+      "modifiedAt": "2026-12-05T12:01:00Z"
+    },
+    "elements": [
+      {
+        "id": "01900000-0000-7000-8000-000000000004",
+        "focusId": "01900000-0000-7000-8000-000000000003",
+        "type": "wb08.text",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 320
+        },
+        "order": 0,
+        "body": "Edited",
+        "contentRevision": 2
+      }
+    ]
+  },
+  "staleText": {
+    "status": 409,
+    "error": "stale_revision"
+  },
+  "invalidRectangle": {
+    "action": "rectangle",
+    "focusId": "01900000-0000-7000-8000-000000000003",
+    "revision": 1,
+    "rect": {
+      "x": 200,
+      "y": 761,
+      "width": 480,
+      "height": 320
+    }
+  },
+  "confirmedDelete": {
+    "action": "delete",
+    "focusId": "01900000-0000-7000-8000-000000000003",
+    "revision": 2,
+    "compositionRevision": 2,
+    "confirmation": "Draft",
+    "elementCount": 1
+  }
+}

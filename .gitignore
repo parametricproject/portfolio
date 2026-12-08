@@ -1,0 +1,56 @@
+# Compiled application artifacts
+/bin/
+/build/
+/dist/
+/out/
+*.exe
+*.test
+*.prof
+coverage.out
+
+# Local application state
+/data/
+/state/
+/runtime/
+/logs/
+/backups/
+
+# SQLite databases and runtime files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local configuration
+/config.local.toml
+
+# Python extension development
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*~
+
+# Local frontend toolchain and embedded build output
+/frontend/node_modules
+/frontend/dist/

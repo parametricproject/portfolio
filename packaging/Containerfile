@@ -1,0 +1,7 @@
+FROM scratch
+LABEL org.opencontainers.image.title="Portfolio Primary Instance" \
+      org.opencontainers.image.licenses="Apache-2.0"
+COPY rootfs/ /
+USER 65532:65532
+ENTRYPOINT ["/portfolio"]
+CMD ["host","--data-home","/data"]
